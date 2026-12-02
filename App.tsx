@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { SafeAreaView, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Flower2 } from 'lucide-react-native';
+import { SafeAreaView, ScrollView, StyleSheet, View, useColorScheme } from 'react-native';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
 import { DMSerifDisplay_400Regular } from '@expo-google-fonts/dm-serif-display/400Regular';
@@ -11,7 +12,8 @@ import { GardenScreen } from './src/screens/GardenScreen';
 import { HomeScreen } from './src/screens/HomeScreen';
 import { ExploreScreen } from './src/screens/ExploreScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
-import { colors } from './src/theme';
+import { darkColors, lightColors } from './src/theme';
+import { ThemeContext } from './src/ThemeContext';
 
 const fontMap = {
   DMSerifDisplay_400Regular,
@@ -21,6 +23,11 @@ const fontMap = {
 };
 
 export default function App() {
+  const systemScheme = useColorScheme();
+  const [themeOverride, setThemeOverride] = useState<boolean | null>(null);
+  const dark = themeOverride ?? systemScheme === 'dark';
+  const colors = dark ? darkColors : lightColors;
+  const styles = makeStyles(colors);
   const [activeTab, setActiveTab] = useState('home');
   const [watered, setWatered] = useState(false);
   const [fontsLoaded] = useFonts(fontMap);
@@ -28,14 +35,15 @@ export default function App() {
   if (!fontsLoaded) {
     return (
       <SafeAreaView style={styles.loading}>
-        <Text style={styles.loadingMark}>✿</Text>
+        <Flower2 size={44} color={colors.leaf} />
       </SafeAreaView>
     );
   }
 
   return (
+    <ThemeContext.Provider value={{ colors, dark, toggleTheme: () => setThemeOverride(!dark) }}>
     <SafeAreaView style={styles.app}>
-      <StatusBar style="dark" />
+      <StatusBar style={dark ? "light" : "dark"} />
       <TopBar streak />
       <ScrollView
         key={activeTab}
@@ -61,10 +69,11 @@ export default function App() {
         <TabBar active={activeTab} onChange={setActiveTab} />
       </View>
     </SafeAreaView>
+    </ThemeContext.Provider>
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: typeof lightColors) => StyleSheet.create({
   app: { flex: 1, backgroundColor: colors.background },
   scroll: { flex: 1 },
   content: { flexGrow: 1, width: '100%', maxWidth: 560, alignSelf: 'center' },

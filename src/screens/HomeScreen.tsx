@@ -1,10 +1,14 @@
+import { Droplet, Earth, Flame, Flower2, Leaf, Medal, Sparkles, Sprout } from 'lucide-react-native';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ActionButton, Body, Card, Heading, IconTile, Label, Mascot, ProgressBar, SectionTitle } from '../components';
-import { colors, typography } from '../theme';
+import { typography, themedColor } from '../theme';
+import { useTheme } from '../ThemeContext';
 
 type Props = { onExplore: () => void; onGarden: () => void };
 
 export function HomeScreen({ onExplore, onGarden }: Props) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   const today = new Date()
     .toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
     .toLocaleUpperCase('pt-BR');
@@ -15,16 +19,16 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
         <View style={styles.welcomeText}>
           <Label style={styles.welcomeEyebrow}>{today}</Label>
           <Heading style={styles.greeting}>Oi, jardineiro!</Heading>
-          <Body>Um pouquinho de cuidado muda tudo. 🌱</Body>
+          <Body>Um pouquinho de cuidado muda tudo.</Body>
         </View>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>🌻</Text>
+          <Flower2 size={22} color={colors.leaf} />
         </View>
       </View>
 
       <Card style={styles.hero}>
         <View style={styles.heroCopy}>
-          <View style={styles.levelPill}><Text style={styles.levelPillText}>✦  NÍVEL 2 · BROTINHO</Text></View>
+          <View style={styles.levelPill}><Text style={styles.levelPillText}>NÍVEL 2 · BROTINHO</Text></View>
           <Heading style={styles.heroTitle}>Sua jornada{'\n'}verde começou!</Heading>
           <Text style={styles.heroBody}>Aprenda no seu ritmo e plante um futuro mais bonito.</Text>
           <ActionButton label="Continuar trilha  →" onPress={onExplore} />
@@ -35,17 +39,17 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
 
       <View style={styles.stats}>
         <Card style={styles.statCard}>
-          <Text style={styles.statIcon}>✨</Text>
+          <Sparkles size={22} color={colors.leaf} />
           <Text style={styles.statValue}>240</Text>
           <Text style={styles.statLabel}>pontos XP</Text>
         </Card>
         <Card style={styles.statCard}>
-          <Text style={styles.statIcon}>🔥</Text>
+          <Flame size={22} color={colors.leaf} />
           <Text style={styles.statValue}>3 dias</Text>
           <Text style={styles.statLabel}>de sequência</Text>
         </Card>
         <Card style={styles.statCard}>
-          <Text style={styles.statIcon}>🌱</Text>
+          <Sprout size={22} color={colors.leaf} />
           <Text style={styles.statValue}>4</Text>
           <Text style={styles.statLabel}>plantinhas</Text>
         </Card>
@@ -54,7 +58,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
       <SectionTitle title="Sua missão de hoje" action="Ver trilha" onAction={onExplore} />
       <Card style={styles.lesson}>
         <View style={styles.lessonTop}>
-          <IconTile color={colors.creamGreen} size={54}><Text style={styles.lessonEmoji}>🌿</Text></IconTile>
+          <IconTile color={colors.creamGreen} size={54}><Leaf size={22} color={colors.leaf} /></IconTile>
           <View style={styles.lessonCopy}>
             <Label style={styles.lessonTag}>AULA 4 · 5 MIN</Label>
             <Heading style={styles.lessonTitle}>Conheça o manjericão</Heading>
@@ -74,7 +78,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
       <SectionTitle title="Um carinho na sua horta" action="Minha horta" onAction={onGarden} />
       <Pressable onPress={onGarden} accessibilityRole="button">
         <Card style={styles.taskCard}>
-          <View style={styles.taskIcon}><Text style={styles.taskEmoji}>💧</Text></View>
+          <View style={styles.taskIcon}><Droplet size={22} color={colors.leaf} /></View>
           <View style={styles.taskCopy}>
             <Heading style={styles.taskTitle}>Hora de regar!</Heading>
             <Body>Seu manjericão está com sede.</Body>
@@ -84,7 +88,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
       </Pressable>
 
       <View style={styles.challenge}>
-        <View style={styles.challengeIcon}><Text style={styles.challengeEmoji}>🏅</Text></View>
+        <View style={styles.challengeIcon}><Medal size={22} color={colors.leaf} /></View>
         <View style={styles.challengeCopy}>
           <Label style={styles.challengeLabel}>DESAFIO DA SEMANA</Label>
           <Text style={styles.challengeTitle}>Pequenas ações, grande impacto</Text>
@@ -97,7 +101,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
       </View>
 
       <View style={styles.tip}>
-        <Text style={styles.tipIcon}>🌎</Text>
+        <Earth size={22} color={colors.leaf} />
         <View style={styles.tipCopy}>
           <Label style={styles.tipLabel}>SABER DA TERRA</Label>
           <Body style={styles.tipText}>A água de lavar verduras pode hidratar suas plantas — só evite água com sal ou detergente.</Body>
@@ -107,21 +111,21 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: typeof import('../theme').lightColors, dark: boolean) => StyleSheet.create({
   screen: { paddingHorizontal: 20, paddingTop: 10, paddingBottom: 26 },
   welcome: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 17 },
   welcomeText: { flex: 1 },
   welcomeEyebrow: { fontSize: 10, marginBottom: 3 },
   greeting: { fontSize: 27 },
-  avatar: { width: 43, height: 43, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: '#FFF0CC' },
+  avatar: { width: 43, height: 43, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: themedColor('#FFF0CC', dark) },
   avatarText: { fontSize: 23 },
-  hero: { flexDirection: 'row', backgroundColor: colors.creamGreen, borderColor: '#DDEBCB', padding: 18, marginBottom: 13, minHeight: 206, overflow: 'hidden' },
+  hero: { flexDirection: 'row', backgroundColor: colors.creamGreen, borderColor: themedColor('#DDEBCB', dark), padding: 18, marginBottom: 13, minHeight: 206, overflow: 'hidden' },
   heroCopy: { flex: 1, alignItems: 'flex-start', zIndex: 1 },
-  levelPill: { backgroundColor: '#D4E9BD', paddingHorizontal: 9, paddingVertical: 5, borderRadius: 12, marginBottom: 8 },
+  levelPill: { backgroundColor: themedColor('#D4E9BD', dark), paddingHorizontal: 9, paddingVertical: 5, borderRadius: 12, marginBottom: 8 },
   levelPillText: { color: colors.leafDark, fontFamily: typography.bodyExtraBold, fontSize: 9 },
   heroTitle: { fontSize: 23, lineHeight: 27, marginBottom: 5 },
   heroBody: { color: colors.text, opacity: 0.75, fontFamily: typography.body, fontSize: 11, lineHeight: 15, maxWidth: 190, marginBottom: 12 },
-  heroDecoration: { position: 'absolute', width: 125, height: 125, borderRadius: 65, right: -25, bottom: -34, backgroundColor: '#D9EDC5' },
+  heroDecoration: { position: 'absolute', width: 125, height: 125, borderRadius: 65, right: -25, bottom: -34, backgroundColor: themedColor('#D9EDC5', dark) },
   stats: { flexDirection: 'row', gap: 9, marginBottom: 22 },
   statCard: { flex: 1, alignItems: 'center', paddingHorizontal: 5, paddingVertical: 11, borderRadius: 19 },
   statIcon: { fontSize: 16, marginBottom: 3 },
@@ -139,23 +143,23 @@ const styles = StyleSheet.create({
   lessonAction: { paddingTop: 13, marginTop: 11, borderTopWidth: 1, borderTopColor: colors.line },
   lessonActionText: { color: colors.leaf, fontFamily: typography.bodyExtraBold, fontSize: 12 },
   taskCard: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, marginBottom: 20 },
-  taskIcon: { width: 46, height: 46, borderRadius: 16, backgroundColor: '#E1F4F4', alignItems: 'center', justifyContent: 'center' },
+  taskIcon: { width: 46, height: 46, borderRadius: 16, backgroundColor: themedColor('#E1F4F4', dark), alignItems: 'center', justifyContent: 'center' },
   taskEmoji: { fontSize: 22 },
   taskCopy: { flex: 1 },
   taskTitle: { fontSize: 16, marginBottom: 1 },
   taskArrow: { fontSize: 26, color: colors.muted },
-  challenge: { flexDirection: 'row', backgroundColor: '#FFF7E2', borderRadius: 23, padding: 16, gap: 12, marginBottom: 14 },
-  challengeIcon: { width: 43, height: 43, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: '#FCE9B3' },
+  challenge: { flexDirection: 'row', backgroundColor: themedColor('#FFF7E2', dark), borderRadius: 23, padding: 16, gap: 12, marginBottom: 14 },
+  challengeIcon: { width: 43, height: 43, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: themedColor('#FCE9B3', dark) },
   challengeEmoji: { fontSize: 22 },
   challengeCopy: { flex: 1 },
-  challengeLabel: { color: '#A47B22', fontSize: 9 },
+  challengeLabel: { color: themedColor('#A47B22', dark), fontSize: 9 },
   challengeTitle: { color: colors.text, fontFamily: typography.bodyExtraBold, fontSize: 14, marginTop: 2 },
   challengeText: { color: colors.muted, fontFamily: typography.body, fontSize: 11, marginTop: 2 },
   challengeProgress: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 9 },
-  challengeCount: { color: '#9B792F', fontFamily: typography.bodyExtraBold, fontSize: 10 },
-  tip: { flexDirection: 'row', backgroundColor: '#EAF6F5', borderRadius: 20, padding: 15, gap: 12, marginBottom: 7 },
+  challengeCount: { color: themedColor('#9B792F', dark), fontFamily: typography.bodyExtraBold, fontSize: 10 },
+  tip: { flexDirection: 'row', backgroundColor: themedColor('#EAF6F5', dark), borderRadius: 20, padding: 15, gap: 12, marginBottom: 7 },
   tipIcon: { fontSize: 23, marginTop: 1 },
   tipCopy: { flex: 1 },
-  tipLabel: { color: '#4C9CA3', fontSize: 9, marginBottom: 3 },
+  tipLabel: { color: themedColor('#4C9CA3', dark), fontSize: 9, marginBottom: 3 },
   tipText: { color: colors.text, fontSize: 12, lineHeight: 17 },
 });
