@@ -1,26 +1,38 @@
+import { Flame, Flower2, House, Moon, Sprout, Sun, UserRound } from 'lucide-react-native';
 import type { PropsWithChildren, ReactNode } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
-import { colors, typography } from './theme';
+import { typography, themedColor } from './theme';
+import { useTheme } from './ThemeContext';
 
 type CardProps = PropsWithChildren<{ style?: StyleProp<ViewStyle> }>;
 
 export function Card({ children, style }: CardProps) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
 export function Label({ children, style }: PropsWithChildren<{ style?: object }>) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return <Text style={[styles.label, style]}>{children}</Text>;
 }
 
 export function Heading({ children, style }: PropsWithChildren<{ style?: object }>) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return <Text style={[styles.heading, style]}>{children}</Text>;
 }
 
 export function Body({ children, style }: PropsWithChildren<{ style?: object }>) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return <Text style={[styles.body, style]}>{children}</Text>;
 }
 
 export function SectionTitle({ title, action, onAction }: { title: string; action?: string; onAction?: () => void }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <View style={styles.sectionTitle}>
       <Heading style={styles.sectionHeading}>{title}</Heading>
@@ -34,6 +46,8 @@ export function SectionTitle({ title, action, onAction }: { title: string; actio
 }
 
 export function ActionButton({ label, onPress, secondary = false }: { label: string; onPress: () => void; secondary?: boolean }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <Pressable
       accessibilityRole="button"
@@ -45,19 +59,23 @@ export function ActionButton({ label, onPress, secondary = false }: { label: str
   );
 }
 
-export function ProgressBar({ progress, color = colors.leaf }: { progress: number; color?: string }) {
+export function ProgressBar({ progress, color }: { progress: number; color?: string }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <View
       accessibilityRole="progressbar"
       accessibilityValue={{ min: 0, max: 100, now: Math.round(progress * 100) }}
       style={styles.progressTrack}
     >
-      <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(0, progress * 100))}%`, backgroundColor: color }]} />
+      <View style={[styles.progressFill, { width: `${Math.min(100, Math.max(0, progress * 100))}%`, backgroundColor: color ?? colors.leaf }]} />
     </View>
   );
 }
 
 export function Mascot({ size = 94 }: { size?: number }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <View
       accessible
@@ -83,23 +101,30 @@ export function Mascot({ size = 94 }: { size?: number }) {
 }
 
 export function TopBar({ streak = false }: { streak?: boolean }) {
+  const { colors, dark, toggleTheme } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <View style={styles.topBar}>
       <View style={styles.brand}>
-        <Text style={styles.brandMark}>✿</Text>
+        <Flower2 size={22} color={colors.leaf} />
         <Text style={styles.brandText}>hortivale</Text>
       </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Pressable onPress={toggleTheme} accessibilityRole="button" accessibilityLabel={dark ? "Ativar modo claro" : "Ativar modo escuro"} hitSlop={10}>{dark ? <Sun size={22} color={colors.leaf} /> : <Moon size={22} color={colors.leaf} />}</Pressable>
       {streak ? (
         <View style={styles.streak}>
-          <Text style={styles.streakEmoji}>🔥</Text>
+          <Flame size={22} color={colors.leaf} />
           <Text style={styles.streakText}>3 dias</Text>
         </View>
       ) : null}
+      </View>
     </View>
   );
 }
 
 export function ScreenTitle({ eyebrow, title, subtitle }: { eyebrow?: string; title: string; subtitle?: string }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <View style={styles.screenTitle}>
       {eyebrow ? <Label style={styles.eyebrow}>{eyebrow}</Label> : null}
@@ -110,6 +135,8 @@ export function ScreenTitle({ eyebrow, title, subtitle }: { eyebrow?: string; ti
 }
 
 export function Pill({ label, selected = false, onPress }: { label: string; selected?: boolean; onPress?: () => void }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <Pressable onPress={onPress} accessibilityRole="button" accessibilityState={{ selected }} style={[styles.pill, selected && styles.pillSelected]}>
       <Text style={[styles.pillText, selected && styles.pillTextSelected]}>{label}</Text>
@@ -118,6 +145,8 @@ export function Pill({ label, selected = false, onPress }: { label: string; sele
 }
 
 export function HorizontalList({ children }: PropsWithChildren) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.horizontalList}>
       {children}
@@ -126,15 +155,19 @@ export function HorizontalList({ children }: PropsWithChildren) {
 }
 
 export function IconTile({ children, color, size = 48 }: { children: ReactNode; color: string; size?: number }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   return <View style={[styles.iconTile, { backgroundColor: color, width: size, height: size, borderRadius: size * 0.34 }]}>{children}</View>;
 }
 
 export function TabBar({ active, onChange }: { active: string; onChange: (tab: string) => void }) {
+  const { colors, dark } = useTheme();
+  const styles = makeStyles(colors, dark);
   const tabs = [
-    { key: 'home', icon: '⌂', label: 'Início' },
-    { key: 'explore', icon: '✿', label: 'Aprender' },
-    { key: 'garden', icon: '♧', label: 'Minha horta' },
-    { key: 'profile', icon: '☺', label: 'Perfil' },
+    { key: 'home', icon: House, label: 'Início' },
+    { key: 'explore', icon: Flower2, label: 'Aprender' },
+    { key: 'garden', icon: Sprout, label: 'Minha horta' },
+    { key: 'profile', icon: UserRound, label: 'Perfil' },
   ];
 
   return (
@@ -149,7 +182,7 @@ export function TabBar({ active, onChange }: { active: string; onChange: (tab: s
             onPress={() => onChange(tab.key)}
             style={styles.tab}
           >
-            <Text style={[styles.tabIcon, selected && styles.tabIconActive]}>{tab.icon}</Text>
+            <tab.icon size={22} color={selected ? colors.leaf : colors.muted} />
             <Text style={[styles.tabLabel, selected && styles.tabLabelActive]}>{tab.label}</Text>
           </Pressable>
         );
@@ -158,14 +191,14 @@ export function TabBar({ active, onChange }: { active: string; onChange: (tab: s
   );
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors: typeof import('./theme').lightColors, dark: boolean) => StyleSheet.create({
   card: {
     backgroundColor: colors.white,
     borderRadius: 24,
     padding: 18,
     borderWidth: 1,
-    borderColor: '#F1ECE2',
-    shadowColor: '#796B55',
+    borderColor: themedColor('#F1ECE2', dark),
+    shadowColor: themedColor('#796B55', dark),
     shadowOpacity: 0.06,
     shadowRadius: 14,
     shadowOffset: { width: 0, height: 5 },
@@ -182,7 +215,7 @@ const styles = StyleSheet.create({
   buttonText: { color: colors.white, fontFamily: typography.bodyExtraBold, fontSize: 14 },
   secondaryButtonText: { color: colors.leafDark },
   pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
-  progressTrack: { height: 9, overflow: 'hidden', borderRadius: 8, backgroundColor: '#E9E5DC' },
+  progressTrack: { height: 9, overflow: 'hidden', borderRadius: 8, backgroundColor: themedColor('#E9E5DC', dark) },
   progressFill: { height: '100%', borderRadius: 8 },
   mascotStage: { alignItems: 'center', justifyContent: 'flex-end' },
   potato: {
@@ -190,7 +223,7 @@ const styles = StyleSheet.create({
     height: '68%',
     borderRadius: 48,
     backgroundColor: colors.naturalBrown,
-    borderColor: '#B67F4E',
+    borderColor: themedColor('#B67F4E', dark),
     borderWidth: 2,
     alignItems: 'center',
     justifyContent: 'center',
@@ -209,7 +242,7 @@ const styles = StyleSheet.create({
   brand: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   brandMark: { color: colors.leaf, fontSize: 24 },
   brandText: { color: colors.leafDark, fontFamily: typography.bodyExtraBold, fontSize: 19, letterSpacing: -0.5 },
-  streak: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: '#FFF3D2', borderRadius: 18, paddingHorizontal: 11, paddingVertical: 7 },
+  streak: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: themedColor('#FFF3D2', dark), borderRadius: 18, paddingHorizontal: 11, paddingVertical: 7 },
   streakEmoji: { fontSize: 14 },
   streakText: { color: colors.text, fontFamily: typography.bodyExtraBold, fontSize: 12 },
   screenTitle: { marginBottom: 18 },
@@ -232,8 +265,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   tab: { flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 49, gap: 1 },
-  tabIcon: { color: '#AA9F90', fontSize: 21, lineHeight: 24 },
+  tabIcon: { color: themedColor('#AA9F90', dark), fontSize: 21, lineHeight: 24 },
   tabIconActive: { color: colors.leaf },
-  tabLabel: { color: '#9B9184', fontFamily: typography.bodyBold, fontSize: 10 },
+  tabLabel: { color: themedColor('#9B9184', dark), fontFamily: typography.bodyBold, fontSize: 10 },
   tabLabelActive: { color: colors.leafDark },
 });

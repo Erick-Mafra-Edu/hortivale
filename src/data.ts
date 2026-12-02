@@ -1,7 +1,9 @@
+import { Leaf, Sprout, Wheat, Flower2, Worm, Nut, Droplet } from 'lucide-react-native';
+
 export type Plant = {
   name: string;
   category: string;
-  emoji: string;
+  icon: typeof Leaf;
   color: string;
   sunlight: string;
   water: string;
@@ -12,7 +14,7 @@ export const plants: Plant[] = [
   {
     name: 'Manjericão',
     category: 'Culinária',
-    emoji: '🌿',
+    icon: Leaf,
     color: '#EAF6D9',
     sunlight: 'Sol da manhã',
     water: 'Todos os dias',
@@ -21,7 +23,7 @@ export const plants: Plant[] = [
   {
     name: 'Hortelã',
     category: 'Aromática',
-    emoji: '🍃',
+    icon: Leaf,
     color: '#DDF3E4',
     sunlight: 'Meia-sombra',
     water: 'Solo úmido',
@@ -30,7 +32,7 @@ export const plants: Plant[] = [
   {
     name: 'Alecrim',
     category: 'Aromática',
-    emoji: '🌱',
+    icon: Sprout,
     color: '#F2E6CE',
     sunlight: 'Sol pleno',
     water: 'A cada 2 dias',
@@ -39,7 +41,7 @@ export const plants: Plant[] = [
   {
     name: 'Erva-cidreira',
     category: 'Medicinal',
-    emoji: '🌾',
+    icon: Wheat,
     color: '#FBE6DB',
     sunlight: 'Sol ou meia-sombra',
     water: 'Solo úmido',
@@ -48,7 +50,7 @@ export const plants: Plant[] = [
   {
     name: 'Calêndula',
     category: 'Medicinal',
-    emoji: '🌼',
+    icon: Flower2,
     color: '#FFF0CC',
     sunlight: 'Sol pleno',
     water: 'Todos os dias',
@@ -57,7 +59,7 @@ export const plants: Plant[] = [
   {
     name: 'Pimenta-biquinho',
     category: 'Culinária',
-    emoji: '🌶️',
+    icon: Leaf,
     color: '#FBE4DF',
     sunlight: 'Sol pleno',
     water: 'Todos os dias',
@@ -68,7 +70,7 @@ export const plants: Plant[] = [
 export const filters = ['Todas', 'Medicinal', 'Aromática', 'Culinária'];
 
 export const lessons = [
-  { title: 'O segredo da terra viva', duration: '4 min', emoji: '🪱' },
-  { title: 'Sementes que contam histórias', duration: '6 min', emoji: '🌰' },
-  { title: 'Água na medida certa', duration: '3 min', emoji: '💧' },
+  { title: 'O segredo da terra viva', duration: '4 min', icon: Worm },
+  { title: 'Sementes que contam histórias', duration: '6 min', icon: Nut },
+  { title: 'Água na medida certa', duration: '3 min', icon: Droplet },
 ];
