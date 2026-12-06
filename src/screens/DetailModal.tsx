@@ -1,11 +1,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { ChartNoAxesColumnIncreasing, Check } from 'lucide-react-native';
-import { Animated, Image, Modal, SafeAreaView, ScrollView, View } from 'react-native';
+import { Animated, Image, Linking, Modal, SafeAreaView, ScrollView, Text, View } from 'react-native';
 import { ActionButton, Body, Card, Heading, IconTile, Label, ProgressBar, ScreenTitle } from '../components';
 import type { Lesson, Plant, Recipe, Trail } from '../data';
 import { Celebration } from '../Celebration';
 import { contentIcons } from '../contentIcons';
-import { media } from '../media';
+import { media, plantPhotoCredits } from '../media';
 import { useTheme } from '../ThemeContext';
 
 export type Detail = { kind: 'plant'; item: Plant } | { kind: 'recipe'; item: Recipe } | { kind: 'lesson'; item: Lesson; fromTrail?: TrailDetail } | TrailDetail;
@@ -102,11 +102,22 @@ function ItemDetails({ detail }: { detail: Exclude<Detail, { kind: 'trail' }> })
   const { item } = detail;
   const Icon = contentIcons[item.icon];
   const source = detail.kind === 'lesson' ? undefined : media[detail.kind === 'plant' ? 'plants' : 'recipes'][detail.item.id];
+  const credit = detail.kind === 'plant' ? plantPhotoCredits[detail.item.id] : undefined;
   return (
     <>
       <View style={{ height: 200, borderRadius: 24, overflow: 'hidden', backgroundColor: colors.creamGreen, alignItems: 'center', justifyContent: 'center' }}>
         {source ? <Image source={source} accessibilityLabel={item.name} style={{ width: '100%', height: '100%' }} /> : <Icon size={80} color={colors.leaf} />}
       </View>
+      {source && credit ? (
+        <Body>
+          Foto: <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => { void Linking.openURL(credit.source); }}>{credit.author}</Text>
+          {' · '}
+          {credit.license ? (
+            <Text accessibilityRole="link" style={{ textDecorationLine: 'underline' }} onPress={() => { if (credit.license) void Linking.openURL(credit.license); }}>{credit.label}</Text>
+          ) : credit.label}
+          {' · redimensionada'}
+        </Body>
+      ) : null}
       <Label>{item.category}</Label>
       <Heading style={{ fontSize: 30 }}>{item.name}</Heading>
       <Body>{item.note}</Body>
