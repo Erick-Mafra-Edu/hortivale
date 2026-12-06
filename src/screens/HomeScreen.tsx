@@ -2,11 +2,12 @@ import { Droplet, Earth, Flame, Flower2, Leaf, Medal, Sparkles, Sprout } from 'l
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { ActionButton, Body, Card, Heading, IconTile, Label, Mascot, ProgressBar, SectionTitle } from '../components';
 import { typography, themedColor } from '../theme';
+import { basilLesson } from '../data';
 import { useTheme } from '../ThemeContext';
 
-type Props = { onExplore: () => void; onGarden: () => void };
+type Props = { onLesson: () => void; onGarden: () => void };
 
-export function HomeScreen({ onExplore, onGarden }: Props) {
+export function HomeScreen({ onLesson, onGarden }: Props) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
   const today = new Date()
@@ -31,7 +32,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
           <View style={styles.levelPill}><Text style={styles.levelPillText}>NÍVEL 2 · BROTINHO</Text></View>
           <Heading style={styles.heroTitle}>Sua jornada{'\n'}verde começou!</Heading>
           <Text style={styles.heroBody}>Aprenda no seu ritmo e plante um futuro mais bonito.</Text>
-          <ActionButton label="Continuar trilha  →" onPress={onExplore} />
+          <ActionButton label="Continuar trilha  →" onPress={onLesson} />
         </View>
         <Mascot size={104} />
         <View style={styles.heroDecoration} />
@@ -55,14 +56,14 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
         </Card>
       </View>
 
-      <SectionTitle title="Sua missão de hoje" action="Ver trilha" onAction={onExplore} />
+      <SectionTitle title="Sua missão de hoje" action="Ver trilha" onAction={onLesson} />
       <Card style={styles.lesson}>
         <View style={styles.lessonTop}>
           <IconTile color={colors.creamGreen} size={54}><Leaf size={22} color={colors.leaf} /></IconTile>
           <View style={styles.lessonCopy}>
             <Label style={styles.lessonTag}>AULA 4 · 5 MIN</Label>
-            <Heading style={styles.lessonTitle}>Conheça o manjericão</Heading>
-            <Body>Sol, água e carinho na medida certa.</Body>
+            <Heading style={styles.lessonTitle}>{basilLesson.name}</Heading>
+            <Body>{basilLesson.note}</Body>
           </View>
           <Text style={styles.lessonArrow}>›</Text>
         </View>
@@ -70,7 +71,7 @@ export function HomeScreen({ onExplore, onGarden }: Props) {
           <ProgressBar progress={0.65} />
           <Text style={styles.lessonProgressText}>3 de 5 aulas</Text>
         </View>
-        <Pressable onPress={onExplore} accessibilityRole="button" style={styles.lessonAction}>
+        <Pressable onPress={onLesson} accessibilityRole="button" style={styles.lessonAction}>
           <Text style={styles.lessonActionText}>Continuar aprendendo  →</Text>
         </Pressable>
       </Card>

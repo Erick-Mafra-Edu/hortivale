@@ -1,12 +1,13 @@
-import { Coffee, CookingPot, Droplet, Search, Shell, SlidersHorizontal, Sun } from 'lucide-react-native';
+import { Droplet, Search, Shell, SlidersHorizontal, Sun } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
-import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Body, Card, Heading, HorizontalList, IconTile, Label, Pill, ScreenTitle, SectionTitle } from '../components';
-import { filters, lessons, plants } from '../data';
+import { filters, lessons, plants, recipes, type Lesson, type Plant, type Recipe } from '../data';
 import { typography, themedColor } from '../theme';
+import { media } from '../media';
 import { useTheme } from '../ThemeContext';
 
-export function ExploreScreen() {
+export function ExploreScreen({ onPlant, onRecipe, onLesson }: { onPlant: (plant: Plant) => void; onRecipe: (recipe: Recipe) => void; onLesson: (lesson: Lesson) => void }) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
   const [category, setCategory] = useState('Todas');
@@ -40,9 +41,9 @@ export function ExploreScreen() {
 
       <View style={styles.plantGrid}>
         {filteredPlants.map((plant) => (
-          <Card key={plant.name} style={styles.plantCard}>
+          <Card key={plant.id} style={styles.plantCard} onPress={() => onPlant(plant)} accessibilityLabel={`Abrir ${plant.name}`}>
             <View style={[styles.plantArt, { backgroundColor: themedColor(plant.color, dark) }]}>
-              <plant.icon size={40} color={colors.leaf} />
+              {media.plants[plant.id] ? <Image source={media.plants[plant.id]} style={{ width: '100%', height: '100%', borderRadius: 15 }} /> : <plant.icon size={40} color={colors.leaf} />}
               <View style={styles.categoryBadge}><Text style={styles.categoryText}>{plant.category}</Text></View>
             </View>
             <Heading style={styles.plantName}>{plant.name}</Heading>
@@ -67,24 +68,17 @@ export function ExploreScreen() {
       </View>
 
       <SectionTitle title="Receitas de quintal" />
-      <Card style={styles.recipe}>
-        <IconTile color={themedColor('#FBE8D9', dark)} size={54}><Coffee size={22} color={colors.leaf} /></IconTile>
-        <View style={styles.recipeCopy}>
-          <Label style={styles.recipeTag}>SABERES DA VOVÓ · 10 MIN</Label>
-          <Heading style={styles.recipeTitle}>Chá de erva-cidreira</Heading>
-          <Body>Uma pausa quentinha com folhas frescas da horta.</Body>
-        </View>
-        <Text style={styles.recipeArrow}>›</Text>
-      </Card>
-      <Card style={[styles.recipe, styles.secondRecipe]}>
-        <IconTile color={themedColor('#EAF6D9', dark)} size={54}><CookingPot size={22} color={colors.leaf} /></IconTile>
-        <View style={styles.recipeCopy}>
-          <Label style={styles.recipeTag}>COZINHA SEM DESPERDÍCIO</Label>
-          <Heading style={styles.recipeTitle}>Pesto de talos verdes</Heading>
-          <Body>Manjericão, talos e um fio de azeite.</Body>
-        </View>
-        <Text style={styles.recipeArrow}>›</Text>
-      </Card>
+      {recipes.map((recipe) => (
+        <Card key={recipe.id} style={styles.recipe} onPress={() => onRecipe(recipe)} accessibilityLabel={`Abrir receita: ${recipe.name}`}>
+          {media.recipes[recipe.id] ? <Image source={media.recipes[recipe.id]} style={{ width: 54, height: 54, borderRadius: 16 }} /> : <IconTile color={themedColor(recipe.color, dark)} size={54}><recipe.icon size={22} color={colors.leaf} /></IconTile>}
+          <View style={styles.recipeCopy}>
+            <Label style={styles.recipeTag}>{recipe.category}</Label>
+            <Heading style={styles.recipeTitle}>{recipe.name}</Heading>
+            <Body>{recipe.note}</Body>
+          </View>
+          <Text style={styles.recipeArrow}>›</Text>
+        </Card>
+      ))}
 
       <View style={styles.localStory}>
         <View style={styles.storyHeader}>
@@ -99,14 +93,14 @@ export function ExploreScreen() {
 
       <SectionTitle title="Trilhas para florescer" />
       {lessons.map((lesson, index) => (
-        <Card style={styles.lesson} key={lesson.title}>
+        <Card style={styles.lesson} key={lesson.name} onPress={() => onLesson(lesson)} accessibilityLabel={`Abrir aula: ${lesson.name}`}>
           <View style={styles.lessonRow}>
             <View style={[styles.lessonNumber, { backgroundColor: index === 0 ? themedColor('#EAF6D9', dark) : index === 1 ? themedColor('#FFF0CC', dark) : themedColor('#E1F4F4', dark) }]}>
               <lesson.icon size={22} color={colors.leaf} />
             </View>
             <View style={styles.lessonCopy}>
-              <Heading style={styles.lessonTitle}>{lesson.title}</Heading>
-              <Body>Uma descoberta leve para hoje · {lesson.duration}</Body>
+              <Heading style={styles.lessonTitle}>{lesson.name}</Heading>
+              <Body>{lesson.note} · {lesson.category}</Body>
             </View>
             <Text style={styles.lessonArrow}>›</Text>
           </View>
@@ -142,8 +136,7 @@ const makeStyles = (colors: typeof import('../theme').lightColors, dark: boolean
   recipeTag: { color: colors.leaf, fontSize: 8, marginBottom: 3 },
   recipeTitle: { fontSize: 16, marginBottom: 1 },
   recipeArrow: { color: colors.leaf, fontSize: 26 },
-  secondRecipe: { marginBottom: 23 },
-  localStory: { backgroundColor: themedColor('#F1F4E8', dark), borderRadius: 23, padding: 18, marginBottom: 24, borderWidth: 1, borderColor: themedColor('#E2E9D5', dark) },
+  localStory: { marginTop: 13, backgroundColor: themedColor('#F1F4E8', dark), borderRadius: 23, padding: 18, marginBottom: 24, borderWidth: 1, borderColor: themedColor('#E2E9D5', dark) },
   storyHeader: { flexDirection: 'row', alignItems: 'center', gap: 9, marginBottom: 12 },
   storyEmoji: { fontSize: 23 },
   storyTag: { color: colors.leafDark, fontSize: 9 },

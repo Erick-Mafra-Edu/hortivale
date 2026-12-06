@@ -1,14 +1,16 @@
 import { Flame, Flower2, House, Moon, Sprout, Sun, UserRound } from 'lucide-react-native';
 import type { PropsWithChildren, ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Image, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { typography, themedColor } from './theme';
 import { useTheme } from './ThemeContext';
+import { media } from './media';
 
-type CardProps = PropsWithChildren<{ style?: StyleProp<ViewStyle> }>;
+type CardProps = PropsWithChildren<{ style?: StyleProp<ViewStyle>; onPress?: () => void; accessibilityLabel?: string }>;
 
-export function Card({ children, style }: CardProps) {
+export function Card({ children, style, onPress, accessibilityLabel }: CardProps) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
+  if (onPress) return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} onPress={onPress} style={({ pressed }) => [styles.card, style, pressed && styles.pressed]}>{children}</Pressable>;
   return <View style={[styles.card, style]}>{children}</View>;
 }
 
@@ -76,6 +78,7 @@ export function ProgressBar({ progress, color }: { progress: number; color?: str
 export function Mascot({ size = 94 }: { size?: number }) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
+  if (media.mascot) return <Image source={media.mascot} accessibilityLabel="Poti, a batatinha mascote do Hortivale" resizeMode="contain" style={{ width: size, height: size }} />;
   return (
     <View
       accessible
