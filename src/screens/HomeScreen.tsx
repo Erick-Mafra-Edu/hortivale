@@ -1,15 +1,18 @@
 import { Droplet, Earth, Flame, Flower2, Leaf, Medal, Sparkles, Sprout } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
 import { ActionButton, Body, Card, Heading, IconTile, Label, Mascot, ProgressBar, SectionTitle } from '../components';
 import { typography, themedColor } from '../theme';
-import { basilLesson } from '../data';
+import type { Lesson, Trail } from '../data';
 import { useTheme } from '../ThemeContext';
 
-type Props = { onLesson: () => void; onGarden: () => void };
+type Props = { plantCount: number; gardenTrail: Trail; currentLesson?: Lesson; onLesson: () => void; onTrail: () => void; onGarden: () => void };
 
-export function HomeScreen({ onLesson, onGarden }: Props) {
+export function HomeScreen({ plantCount, gardenTrail, currentLesson, onLesson, onTrail, onGarden }: Props) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
+  const { width } = useWindowDimensions();
+  const mascotSize = Math.min(184, Math.max(78, (Math.min(width, 560) - 76) * 0.38));
   const today = new Date()
     .toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })
     .toLocaleUpperCase('pt-BR');
@@ -28,14 +31,18 @@ export function HomeScreen({ onLesson, onGarden }: Props) {
       </View>
 
       <Card style={styles.hero}>
+        <Svg pointerEvents="none" width="100%" height="100%" viewBox="0 0 748 410" preserveAspectRatio="none" style={StyleSheet.absoluteFill}>
+          <Path d="M440 410 Q550 307 748 343 V410Z" fill={dark ? '#304B32' : '#D5EAC0'} />
+          <Path d="M565 410 Q656 345 748 375 V410Z" fill={dark ? '#3A5637' : '#C6E1AB'} />
+          <Path d="M701 80 V104 M689 92 H713 M454 104 l-9 -12 M449 121 l-15 -3" fill="none" stroke={dark ? colors.leaf : '#8CB64E'} strokeWidth={5} strokeLinecap="round" />
+        </Svg>
         <View style={styles.heroCopy}>
           <View style={styles.levelPill}><Text style={styles.levelPillText}>NÍVEL 2 · BROTINHO</Text></View>
-          <Heading style={styles.heroTitle}>Sua jornada{'\n'}verde começou!</Heading>
+          <Heading style={styles.heroTitle}>Sua jornada verde começou!</Heading>
           <Text style={styles.heroBody}>Aprenda no seu ritmo e plante um futuro mais bonito.</Text>
           <ActionButton label="Continuar trilha  →" onPress={onLesson} />
         </View>
-        <Mascot size={104} />
-        <View style={styles.heroDecoration} />
+        <View style={styles.heroMascot}><Mascot size={mascotSize} /></View>
       </Card>
 
       <View style={styles.stats}>
@@ -51,38 +58,38 @@ export function HomeScreen({ onLesson, onGarden }: Props) {
         </Card>
         <Card style={styles.statCard}>
           <Sprout size={22} color={colors.leaf} />
-          <Text style={styles.statValue}>4</Text>
+          <Text style={styles.statValue}>{plantCount}</Text>
           <Text style={styles.statLabel}>plantinhas</Text>
         </Card>
       </View>
 
-      <SectionTitle title="Sua missão de hoje" action="Ver trilha" onAction={onLesson} />
-      <Card style={styles.lesson}>
+      <SectionTitle title="Sua missão de hoje" action="Ver trilha" onAction={onTrail} />
+      {currentLesson ? <Card style={styles.lesson}>
         <View style={styles.lessonTop}>
           <IconTile color={colors.creamGreen} size={54}><Leaf size={22} color={colors.leaf} /></IconTile>
           <View style={styles.lessonCopy}>
-            <Label style={styles.lessonTag}>AULA 4 · 5 MIN</Label>
-            <Heading style={styles.lessonTitle}>{basilLesson.name}</Heading>
-            <Body>{basilLesson.note}</Body>
+            <Label style={styles.lessonTag}>{currentLesson.category}</Label>
+            <Heading style={styles.lessonTitle}>{currentLesson.name}</Heading>
+            <Body>{currentLesson.note}</Body>
           </View>
           <Text style={styles.lessonArrow}>›</Text>
         </View>
         <View style={styles.lessonProgress}>
-          <ProgressBar progress={0.65} />
-          <Text style={styles.lessonProgressText}>3 de 5 aulas</Text>
+          <ProgressBar progress={gardenTrail.completed / gardenTrail.lessons.length} />
+          <Text style={styles.lessonProgressText}>{gardenTrail.completed} de {gardenTrail.lessons.length} aulas</Text>
         </View>
         <Pressable onPress={onLesson} accessibilityRole="button" style={styles.lessonAction}>
           <Text style={styles.lessonActionText}>Continuar aprendendo  →</Text>
         </Pressable>
-      </Card>
+      </Card> : null}
 
       <SectionTitle title="Um carinho na sua horta" action="Minha horta" onAction={onGarden} />
       <Pressable onPress={onGarden} accessibilityRole="button">
         <Card style={styles.taskCard}>
           <View style={styles.taskIcon}><Droplet size={22} color={colors.leaf} /></View>
           <View style={styles.taskCopy}>
-            <Heading style={styles.taskTitle}>Hora de regar!</Heading>
-            <Body>Seu manjericão está com sede.</Body>
+            <Heading style={styles.taskTitle}>Cuidados da sua horta</Heading>
+            <Body>Veja suas plantas e o que cuidar hoje.</Body>
           </View>
           <Text style={styles.taskArrow}>›</Text>
         </Card>
@@ -120,13 +127,13 @@ const makeStyles = (colors: typeof import('../theme').lightColors, dark: boolean
   greeting: { fontSize: 27 },
   avatar: { width: 43, height: 43, alignItems: 'center', justifyContent: 'center', borderRadius: 16, backgroundColor: themedColor('#FFF0CC', dark) },
   avatarText: { fontSize: 23 },
-  hero: { flexDirection: 'row', backgroundColor: colors.creamGreen, borderColor: themedColor('#DDEBCB', dark), padding: 18, marginBottom: 13, minHeight: 206, overflow: 'hidden' },
-  heroCopy: { flex: 1, alignItems: 'flex-start', zIndex: 1 },
-  levelPill: { backgroundColor: themedColor('#D4E9BD', dark), paddingHorizontal: 9, paddingVertical: 5, borderRadius: 12, marginBottom: 8 },
+  hero: { flexDirection: 'row', backgroundColor: dark ? colors.creamGreen : '#E8F4D9', borderColor: dark ? colors.line : '#D6E8C5', padding: 18, marginBottom: 13, minHeight: 206, overflow: 'hidden' },
+  heroCopy: { flex: 1, alignItems: 'flex-start', justifyContent: 'center', zIndex: 1 },
+  levelPill: { backgroundColor: dark ? themedColor('#D4E9BD', dark) : '#D1E7BC', paddingHorizontal: 9, paddingVertical: 5, borderRadius: 12, marginBottom: 8 },
   levelPillText: { color: colors.leafDark, fontFamily: typography.bodyExtraBold, fontSize: 9 },
-  heroTitle: { fontSize: 23, lineHeight: 27, marginBottom: 5 },
-  heroBody: { color: colors.text, opacity: 0.75, fontFamily: typography.body, fontSize: 11, lineHeight: 15, maxWidth: 190, marginBottom: 12 },
-  heroDecoration: { position: 'absolute', width: 125, height: 125, borderRadius: 65, right: -25, bottom: -34, backgroundColor: themedColor('#D9EDC5', dark) },
+  heroTitle: { fontSize: 24, marginBottom: 7 },
+  heroBody: { color: colors.text, fontFamily: typography.body, fontSize: 13, maxWidth: 210, marginBottom: 12 },
+  heroMascot: { justifyContent: 'center' },
   stats: { flexDirection: 'row', gap: 9, marginBottom: 22 },
   statCard: { flex: 1, alignItems: 'center', paddingHorizontal: 5, paddingVertical: 11, borderRadius: 19 },
   statIcon: { fontSize: 16, marginBottom: 3 },

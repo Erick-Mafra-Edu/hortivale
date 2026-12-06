@@ -2,6 +2,7 @@
 
 - `photos/plants/`: fotos das plantas, com os IDs de `src/data.ts` como nomes.
 - `photos/recipes/`: fotos das receitas, com os IDs de `src/data.ts` como nomes.
+- `animations/`: arquivos Lottie em JSON, incluindo a celebração de tarefas.
 - `mascot/`: arte do Poti, preferencialmente PNG transparente.
 - Raiz: ícones e splash referenciados em `app.json`.
 
