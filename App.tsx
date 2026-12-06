@@ -13,6 +13,8 @@ import { HomeScreen } from './src/screens/HomeScreen';
 import { ExploreScreen } from './src/screens/ExploreScreen';
 import { ProfileScreen } from './src/screens/ProfileScreen';
 import { darkColors, lightColors } from './src/theme';
+import { DetailModal, type Detail } from './src/screens/DetailModal';
+import { basilLesson } from './src/data';
 import { ThemeContext } from './src/ThemeContext';
 
 const fontMap = {
@@ -29,6 +31,7 @@ export default function App() {
   const colors = dark ? darkColors : lightColors;
   const styles = makeStyles(colors);
   const [activeTab, setActiveTab] = useState('home');
+  const [detail, setDetail] = useState<Detail | null>(null);
   const [watered, setWatered] = useState(false);
   const [fontsLoaded] = useFonts(fontMap);
 
@@ -53,11 +56,12 @@ export default function App() {
         keyboardShouldPersistTaps="handled"
       >
         {activeTab === 'home' ? (
-          <HomeScreen onExplore={() => setActiveTab('explore')} onGarden={() => setActiveTab('garden')} />
+          <HomeScreen onLesson={() => setDetail({ kind: 'lesson', item: basilLesson })} onGarden={() => setActiveTab('garden')} />
         ) : null}
-        {activeTab === 'explore' ? <ExploreScreen /> : null}
+        {activeTab === 'explore' ? <ExploreScreen onLesson={(item) => setDetail({ kind: 'lesson', item })} onPlant={(item) => setDetail({ kind: 'plant', item })} onRecipe={(item) => setDetail({ kind: 'recipe', item })} /> : null}
         {activeTab === 'garden' ? (
           <GardenScreen
+            onPlant={(item) => setDetail({ kind: 'plant', item })}
             watered={watered}
             onWater={() => setWatered((value) => !value)}
             onExplore={() => setActiveTab('explore')}
@@ -65,6 +69,7 @@ export default function App() {
         ) : null}
         {activeTab === 'profile' ? <ProfileScreen /> : null}
       </ScrollView>
+      <DetailModal detail={detail} onClose={() => setDetail(null)} />
       <View>
         <TabBar active={activeTab} onChange={setActiveTab} />
       </View>

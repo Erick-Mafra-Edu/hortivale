@@ -1,12 +1,14 @@
 import { Droplet, Flower2, Leaf, Sprout, Sun } from 'lucide-react-native';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { ActionButton, Body, Card, Heading, IconTile, Label, ProgressBar, ScreenTitle, SectionTitle } from '../components';
 import { typography, themedColor } from '../theme';
+import { plants, type Plant } from '../data';
+import { media } from '../media';
 import { useTheme } from '../ThemeContext';
 
-type Props = { watered: boolean; onWater: () => void; onExplore: () => void };
+type Props = { watered: boolean; onWater: () => void; onExplore: () => void; onPlant: (plant: Plant) => void };
 
-export function GardenScreen({ watered, onWater, onExplore }: Props) {
+export function GardenScreen({ watered, onWater, onExplore, onPlant }: Props) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
   return (
@@ -70,10 +72,10 @@ export function GardenScreen({ watered, onWater, onExplore }: Props) {
 
       <SectionTitle title="Suas companheiras" />
       <View style={styles.plantList}>
-        <PlantRow icon={Leaf} name="Manjericão" status={watered ? 'Regado hoje' : 'Pede água hoje'} tint={themedColor('#EAF6D9', dark)} />
-        <PlantRow icon={Leaf} name="Hortelã" status="Solo úmido · tudo bem" tint={themedColor('#DDF3E4', dark)} />
-        <PlantRow icon={Sprout} name="Alecrim" status="Próxima rega amanhã" tint={themedColor('#F2E6CE', dark)} />
-        <PlantRow icon={Flower2} name="Calêndula" status="Florescendo feliz" tint={themedColor('#FFF0CC', dark)} />
+        <PlantRow onPlant={onPlant} icon={Leaf} name="Manjericão" status={watered ? 'Regado hoje' : 'Pede água hoje'} tint={themedColor('#EAF6D9', dark)} />
+        <PlantRow onPlant={onPlant} icon={Leaf} name="Hortelã" status="Solo úmido · tudo bem" tint={themedColor('#DDF3E4', dark)} />
+        <PlantRow onPlant={onPlant} icon={Sprout} name="Alecrim" status="Próxima rega amanhã" tint={themedColor('#F2E6CE', dark)} />
+        <PlantRow onPlant={onPlant} icon={Flower2} name="Calêndula" status="Florescendo feliz" tint={themedColor('#FFF0CC', dark)} />
       </View>
 
       <Card style={styles.careTip}>
@@ -89,12 +91,15 @@ export function GardenScreen({ watered, onWater, onExplore }: Props) {
   );
 }
 
-function PlantRow({ icon: Icon, name, status, tint }: { icon: typeof Leaf; name: string; status: string; tint: string }) {
+function PlantRow({ icon: Icon, name, status, tint, onPlant }: { onPlant: (plant: Plant) => void; icon: typeof Leaf; name: string; status: string; tint: string }) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
+  const plant = plants.find((item) => item.name === name);
+  if (!plant) return null;
+  const source = media.plants[plant.id];
   return (
-    <Card style={styles.plantRow}>
-      <IconTile color={tint} size={45}><Icon size={22} color={colors.leaf} /></IconTile>
+    <Card style={styles.plantRow} onPress={() => onPlant(plant)} accessibilityLabel={`Abrir ${name}`}>
+      {source ? <Image source={source} style={{ width: 45, height: 45, borderRadius: 15 }} /> : <IconTile color={tint} size={45}><Icon size={22} color={colors.leaf} /></IconTile>}
       <View style={styles.plantCopy}>
         <Heading style={styles.plantName}>{name}</Heading>
         <Body style={styles.plantStatus}>{status}</Body>
