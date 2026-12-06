@@ -13,7 +13,7 @@ export type Lesson = Content & { paragraphs: string[] };
 export type Trail = { name: string; completed: number; lessons: Lesson[] };
 
 export type CareReminder = { hour: number; minute: number; text: string };
-export type PlantTrail = Trail & { reminder: CareReminder };
+export type PlantTrail = Trail & { specialCare: string; reminder: CareReminder };
 
 export interface AppData {
   plantTrails: Record<string, PlantTrail | undefined>;

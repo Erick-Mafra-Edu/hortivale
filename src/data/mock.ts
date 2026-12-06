@@ -1,80 +1,6 @@
+import catalog from './plants.json';
 import presets from './plant-trails.json';
 import type { AppData, DataSource, Lesson, Plant, Recipe, Trail } from './types';
-
-const plants: Plant[] = [
-  {
-    id: 'manjericao',
-    difficulty: 'Moderada',
-    difficultyNote: 'Precisa de luz pela manhã e de atenção à umidade da terra.',
-    name: 'Manjericão',
-    category: 'Culinária',
-    icon: 'leaf',
-    color: '#EAF6D9',
-    sunlight: 'Sol da manhã',
-    water: 'Todos os dias',
-    note: 'Belisque as pontas para crescer cheio.',
-  },
-  {
-    id: 'hortela',
-    difficulty: 'Fácil',
-    difficultyNote: 'Vai bem em meia-sombra e pode crescer em um vaso próprio.',
-    name: 'Hortelã',
-    category: 'Aromática',
-    icon: 'leaf',
-    color: '#DDF3E4',
-    sunlight: 'Meia-sombra',
-    water: 'Solo úmido',
-    note: 'Prefere um cantinho fresco e vaso próprio.',
-  },
-  {
-    id: 'alecrim',
-    difficulty: 'Moderada',
-    difficultyNote: 'Precisa de sol e de um vaso que drene bem para evitar excesso de água.',
-    name: 'Alecrim',
-    category: 'Aromática',
-    icon: 'sprout',
-    color: '#F2E6CE',
-    sunlight: 'Sol pleno',
-    water: 'A cada 2 dias',
-    note: 'Gosta de terra soltinha e pouca água.',
-  },
-  {
-    id: 'erva-cidreira',
-    difficulty: 'Fácil',
-    difficultyNote: 'Aceita sol ou meia-sombra e pede atenção à umidade da terra.',
-    name: 'Erva-cidreira',
-    category: 'Medicinal',
-    icon: 'wheat',
-    color: '#FBE6DB',
-    sunlight: 'Sol ou meia-sombra',
-    water: 'Solo úmido',
-    note: 'Colha as folhas mais velhas para o chá.',
-  },
-  {
-    id: 'calendula',
-    difficulty: 'Moderada',
-    difficultyNote: 'Precisa de sol direto e de observar a umidade e as flores.',
-    name: 'Calêndula',
-    category: 'Medicinal',
-    icon: 'flower2',
-    color: '#FFF0CC',
-    sunlight: 'Sol pleno',
-    water: 'Todos os dias',
-    note: 'Suas flores atraem polinizadores queridos.',
-  },
-  {
-    id: 'pimenta-biquinho',
-    difficulty: 'Desafiadora',
-    difficultyNote: 'Precisa de sol direto, atenção à rega e acompanhamento até os frutos amadurecerem.',
-    name: 'Pimenta-biquinho',
-    category: 'Culinária',
-    icon: 'leaf',
-    color: '#FBE4DF',
-    sunlight: 'Sol pleno',
-    water: 'Todos os dias',
-    note: 'Um vaso bem iluminado já é um ótimo começo.',
-  },
-];
 
 const filters = ['Todas', 'Medicinal', 'Aromática', 'Culinária'];
 
@@ -159,6 +85,6 @@ const recipes: Recipe[] = [
 
 export const mockDataSource: DataSource = {
   async load() {
-    return { plants, filters, lessons, recipes, gardenTrail, plantTrails: presets as AppData['plantTrails'] };
+    return { plants: catalog as Plant[], filters, lessons, recipes, gardenTrail, plantTrails: presets as AppData['plantTrails'] };
   },
 };

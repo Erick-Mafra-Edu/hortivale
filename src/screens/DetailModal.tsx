@@ -11,7 +11,7 @@ import { useTheme } from '../ThemeContext';
 export type Detail = { kind: 'plant'; item: Plant } | { kind: 'recipe'; item: Recipe } | { kind: 'lesson'; item: Lesson; fromTrail?: TrailDetail } | TrailDetail;
 export type TrailDetail = { kind: 'trail'; item: Trail; plant?: Plant; justCompleted?: boolean };
 
-export function DetailModal({ detail, onClose, onTrailLesson, plantActions, lessonAction }: { detail: Detail | null; onClose: () => void; onTrailLesson: (lesson: Lesson) => void; plantActions?: ReactNode; lessonAction?: ReactNode }) {
+export function DetailModal({ detail, onClose, onTrailLesson, plantActions, lessonAction, specialCare }: { detail: Detail | null; onClose: () => void; onTrailLesson: (lesson: Lesson) => void; plantActions?: ReactNode; lessonAction?: ReactNode; specialCare?: string }) {
   const { colors } = useTheme();
   if (!detail) return null;
   return (
@@ -23,7 +23,7 @@ export function DetailModal({ detail, onClose, onTrailLesson, plantActions, less
             <TrailDetails trail={detail.item} animate={detail.justCompleted ?? false} onLesson={onTrailLesson} />
           ) : (
             <>
-              <ItemDetails detail={detail} />
+              <ItemDetails detail={detail} specialCare={specialCare} />
               {detail.kind === 'plant' ? plantActions : null}
               {detail.kind === 'lesson' ? lessonAction : null}
             </>
@@ -97,7 +97,7 @@ function TrailDetails({ trail, animate, onLesson }: { trail: Trail; animate: boo
   );
 }
 
-function ItemDetails({ detail }: { detail: Exclude<Detail, { kind: 'trail' }> }) {
+function ItemDetails({ detail, specialCare }: { detail: Exclude<Detail, { kind: 'trail' }>; specialCare?: string }) {
   const { colors } = useTheme();
   const { item } = detail;
   const Icon = contentIcons[item.icon];
@@ -133,7 +133,12 @@ function ItemDetails({ detail }: { detail: Exclude<Detail, { kind: 'trail' }> })
           <Heading style={{ fontSize: 22 }}>Cuidados</Heading>
           <Body>Luz: {detail.item.sunlight}</Body>
           <Body>Rega: {detail.item.water}</Body>
-          <Body>Confira a umidade da terra antes de regar e use um vaso com furos para a água escoar.</Body>
+          {specialCare ? (
+            <Card style={{ backgroundColor: colors.creamGreen, gap: 6 }}>
+              <Heading style={{ fontSize: 20 }}>Cuidado especial</Heading>
+              <Body>{specialCare}</Body>
+            </Card>
+          ) : null}
         </>
       ) : detail.kind === 'recipe' ? (
         <>

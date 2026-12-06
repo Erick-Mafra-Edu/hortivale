@@ -4,227 +4,251 @@
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Dê luz à muda",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
+        "note": "Luz e umidade enquanto a muda se estabelece.",
         "icon": "sprout",
         "paragraphs": [
-          "Coloque o vaso onde receba sol da manhã."
+          "Escolha um local claro que receba sol direto, de preferência pela manhã. Se a muda veio de um ambiente sombreado, aumente a exposição aos poucos.",
+          "Use um vaso com furos e mantenha a terra levemente úmida. Se ainda estiver úmida ao toque, espere antes de regar."
         ]
       },
       {
-        "name": "Cuide no dia a dia",
+        "name": "Pode para engrossar a copa",
         "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
-        "icon": "droplet",
-        "paragraphs": [
-          "Toque a terra e regue na base se a superfície estiver seca."
-        ]
-      },
-      {
-        "name": "Acompanhe o crescimento",
-        "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
+        "note": "O ponto do corte faz diferença.",
         "icon": "leaf",
         "paragraphs": [
-          "Corte uma ponta acima de um par de folhas para estimular novos ramos."
+          "Numa muda já estabelecida, encontre um par de folhas saudáveis. Corte a ponta do ramo logo acima desse par e deixe as folhas abaixo do corte.",
+          "Observe os ramos laterais que crescem perto do corte. Repita nos ramos que já tiverem folhas suficientes."
+        ]
+      },
+      {
+        "name": "Escolha entre folhas e flores",
+        "category": "CULTIVO EM CASA",
+        "note": "A floração muda a rotina de colheita.",
+        "icon": "flower2",
+        "paragraphs": [
+          "Se a prioridade é colher folhas, retire os botões florais assim que aparecerem.",
+          "Se quiser deixar flores para os insetos, mantenha alguns ramos floridos e colha dos demais."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Coloque o vaso onde receba sol da manhã. Toque a terra e regue na base se a superfície estiver seca."
-    }
+      "text": "Confira a umidade do manjericão. Se a superfície estiver seca, regue na base. Se aparecerem botões e você quiser mais folhas, retire-os."
+    },
+    "specialCare": "Para colher folhas por mais tempo, pode acima de um par de folhas e retire os primeiros botões florais."
   },
   "hortela": {
     "name": "Cultivando hortelã",
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Contenha os ramos rasteiros",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
+        "note": "Um vaso próprio evita que a hortelã ocupe o canteiro.",
         "icon": "sprout",
         "paragraphs": [
-          "Use um vaso próprio em um local com meia-sombra."
+          "Plante a hortelã em um recipiente separado, com furos para a água sair.",
+          "Observe os caules que crescem perto da terra. Recolha ou apare os que saem do vaso e começam a enraizar onde você não quer."
         ]
       },
       {
-        "name": "Cuide no dia a dia",
+        "name": "Mantenha a umidade sem poças",
         "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
+        "note": "A terra deve ficar úmida e drenar bem.",
         "icon": "droplet",
         "paragraphs": [
-          "Confira a umidade da terra e regue se começar a secar."
+          "Escolha meia-sombra ou um ponto com sol mais suave. Toque o substrato e regue quando ele começar a secar.",
+          "Depois de regar, esvazie o pratinho. Se a terra demora a secar, confira se os furos estão livres."
         ]
       },
       {
-        "name": "Acompanhe o crescimento",
+        "name": "Colha pontas para renovar a planta",
         "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
+        "note": "Deixe parte dos ramos para a rebrota.",
         "icon": "leaf",
         "paragraphs": [
-          "Colha algumas pontas e deixe o restante da planta crescer."
+          "Corte algumas pontas verdes perto de um par de folhas. Distribua a colheita por vários ramos.",
+          "Deixe folhas e caules no vaso para a planta continuar crescendo."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Use um vaso próprio em um local com meia-sombra. Confira a umidade da terra e regue se começar a secar."
-    }
+      "text": "Toque a terra da hortelã. Se estiver começando a secar, regue. Observe se algum ramo rasteiro alcançou outro vaso."
+    },
+    "specialCare": "Separe a hortelã em um vaso próprio. Os ramos rasteiros podem criar raízes e ocupar os vasos vizinhos."
   },
   "alecrim": {
     "name": "Cultivando alecrim",
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Monte um vaso que seque bem",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
+        "note": "O excesso de umidade é o principal cuidado.",
         "icon": "sprout",
         "paragraphs": [
-          "Escolha um local ensolarado e um vaso que drene bem."
+          "Escolha um local de sol direto e um recipiente com furos. Use um substrato que deixe a água sair com facilidade.",
+          "Confira se a água escoa logo após a rega. Esvazie o pratinho e evite deixar o vaso sobre água parada."
         ]
       },
       {
-        "name": "Cuide no dia a dia",
+        "name": "Espere a terra secar entre regas",
         "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
+        "note": "Toque abaixo da superfície antes de decidir.",
         "icon": "droplet",
         "paragraphs": [
-          "Confira se a terra secou antes de regar."
+          "Num vaso já estabelecido, verifique a terra um pouco abaixo da superfície. Se ainda estiver úmida, espere e confira novamente mais tarde.",
+          "Quando estiver seca, regue até a água começar a sair pelos furos. O intervalo varia com o calor e o tamanho do vaso."
         ]
       },
       {
-        "name": "Acompanhe o crescimento",
+        "name": "Colha os ramos ainda verdes",
         "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
+        "note": "Cortes leves preservam a parte lenhosa.",
         "icon": "leaf",
         "paragraphs": [
-          "Corte poucos ramos por vez para usar no preparo de alimentos."
+          "Para colher, corte pequenas pontas verdes de ramos diferentes.",
+          "Evite tirar muitos ramos de uma vez ou cortar fundo nos galhos antigos e sem folhas."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Escolha um local ensolarado e um vaso que drene bem. Confira se a terra secou antes de regar."
-    }
+      "text": "Confira a terra do alecrim abaixo da superfície. Se ainda estiver úmida, pule a rega. Veja se há água acumulada no pratinho."
+    },
+    "specialCare": "O alecrim tolera terra mais seca depois de estabelecido. Confira a drenagem antes de aumentar a frequência das regas."
   },
   "erva-cidreira": {
     "name": "Cultivando erva-cidreira",
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Identifique a melissa",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
-        "icon": "sprout",
-        "paragraphs": [
-          "Escolha sol suave ou meia-sombra e um vaso com drenagem."
-        ]
-      },
-      {
-        "name": "Cuide no dia a dia",
-        "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
-        "icon": "droplet",
-        "paragraphs": [
-          "Confira a umidade da terra e regue se estiver começando a secar."
-        ]
-      },
-      {
-        "name": "Acompanhe o crescimento",
-        "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
+        "note": "Erva-cidreira é um nome usado para plantas diferentes.",
         "icon": "leaf",
         "paragraphs": [
-          "Identifique a espécie antes de usar as folhas no preparo de alimentos."
+          "Esta trilha trata de Melissa officinalis, de folhas largas e serrilhadas. Confira o nome científico na etiqueta da muda.",
+          "Se a muda tem folhas longas como capim, ou se você não tem certeza da espécie, confirme a identificação antes de usar no chá."
+        ]
+      },
+      {
+        "name": "Evite que o vaso seque por completo",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a umidade, sobretudo em dias quentes.",
+        "icon": "droplet",
+        "paragraphs": [
+          "A melissa aceita sol ou meia-sombra. Em dias quentes, observe a terra com mais frequência porque vasos podem secar depressa.",
+          "Quando a superfície começar a secar, regue até escorrer pelos furos. Mantenha umidade sem deixar água parada."
+        ]
+      },
+      {
+        "name": "Colha antes da floração",
+        "category": "CULTIVO EM CASA",
+        "note": "Acompanhe os botões e controle as sementes.",
+        "icon": "flower2",
+        "paragraphs": [
+          "Para aproveitar o aroma das folhas, prefira colher antes da floração. Corte algumas pontas sem machucar as folhas.",
+          "Se não quiser novas mudas ao redor, retire as hastes florais antes que as sementes amadureçam."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Escolha sol suave ou meia-sombra e um vaso com drenagem. Confira a umidade da terra e regue se estiver começando a secar."
-    }
+      "text": "Confira a umidade da melissa. Se as flores começarem a murchar e você quiser conter a dispersão, retire as hastes florais antes das sementes."
+    },
+    "specialCare": "Esta trilha é para a melissa (Melissa officinalis). Colha antes da floração e retire as flores antes que produzam sementes se quiser limitar a dispersão."
   },
   "calendula": {
     "name": "Cultivando calêndula",
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Dê sol e espaço entre as mudas",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
+        "note": "Luz e circulação de ar ajudam a floração.",
         "icon": "sprout",
         "paragraphs": [
-          "Deixe o vaso em local ensolarado e arejado."
+          "Escolha um local ensolarado e com boa circulação de ar. Use um vaso com boa drenagem e evite amontoar mudas.",
+          "Em períodos muito quentes, observe se a floração diminui. Ajuste o local conforme a resposta da planta."
         ]
       },
       {
-        "name": "Cuide no dia a dia",
+        "name": "Regue na terra e observe as folhas",
         "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
+        "note": "Evite manter a folhagem úmida.",
         "icon": "droplet",
         "paragraphs": [
-          "Confira a umidade da terra e observe se surgiram flores novas."
+          "Confira a terra e regue junto à base se estiver começando a secar. Se ainda estiver úmida, espere.",
+          "Se aparecer um pó branco nas folhas, procure melhorar a ventilação e evite molhar a folhagem ao regar."
         ]
       },
       {
-        "name": "Acompanhe o crescimento",
+        "name": "Retire flores murchas ou guarde sementes",
         "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
-        "icon": "leaf",
+        "note": "Decida quais flores ficam na planta.",
+        "icon": "flower2",
         "paragraphs": [
-          "Retire flores murchas e observe a formação de novos botões."
+          "Corte as flores que já murcharam para favorecer novas floradas.",
+          "Para guardar sementes, deixe algumas flores secarem na planta e colha as sementes quando estiverem maduras."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Deixe o vaso em local ensolarado e arejado. Confira a umidade da terra e observe se surgiram flores novas."
-    }
+      "text": "Olhe as flores da calêndula. Retire as murchas se quiser novas floradas e regue apenas se a terra estiver começando a secar."
+    },
+    "specialCare": "Retire as flores murchas para estimular novas floradas. Se quiser sementes, reserve algumas flores para secar na planta."
   },
   "pimenta-biquinho": {
     "name": "Cultivando pimenta-biquinho",
     "completed": 0,
     "lessons": [
       {
-        "name": "Escolha o lugar",
+        "name": "Aclimate a muda ao sol direto",
         "category": "CULTIVO EM CASA",
-        "note": "Antes de plantar",
+        "note": "Passe da exposição suave para um lugar ensolarado.",
         "icon": "sprout",
         "paragraphs": [
-          "Deixe o vaso em um local ensolarado e protegido de ventos fortes."
+          "Escolha um ponto ensolarado e um vaso com furos para a água escorrer. Se a muda estava protegida do sol, aumente a exposição aos poucos.",
+          "Quando transplantar, mantenha o torrão úmido e evite deixar água no pratinho."
         ]
       },
       {
-        "name": "Cuide no dia a dia",
+        "name": "Mantenha a rega estável na frutificação",
         "category": "CULTIVO EM CASA",
-        "note": "Observe a planta e o substrato",
+        "note": "Flores e frutos pequenos são sensíveis à seca.",
         "icon": "droplet",
         "paragraphs": [
-          "Toque a terra antes de regar e evite deixar água no pratinho."
+          "Quando surgirem botões, flores e frutos, confira a umidade com regularidade. Regue na base quando o substrato começar a secar.",
+          "Se a ponta de um fruto escurecer e afundar, observe se a terra está alternando entre muito seca e muito molhada. Priorize estabilizar a rega."
         ]
       },
       {
-        "name": "Acompanhe o crescimento",
+        "name": "Colha pela cor da sua variedade",
         "category": "CULTIVO EM CASA",
-        "note": "Hora de observar as mudanças",
+        "note": "Biquinhos maduros nem sempre são vermelhos.",
         "icon": "leaf",
         "paragraphs": [
-          "Colha os frutos quando estiverem maduros e com a cor característica da variedade."
+          "Confira na etiqueta qual é a cor madura da variedade. A BRS Tui, por exemplo, fica alaranjada, enquanto outras amadurecem vermelhas.",
+          "Colha com uma tesoura, cortando o cabinho para não torcer os ramos."
         ]
       }
     ],
     "reminder": {
       "hour": 8,
       "minute": 0,
-      "text": "Deixe o vaso em um local ensolarado e protegido de ventos fortes. Toque a terra antes de regar e evite deixar água no pratinho."
-    }
+      "text": "Se a pimenteira estiver com flores ou frutos, confira a umidade da terra. Se começar a secar, regue devagar na base."
+    },
+    "specialCare": "Mantenha a umidade estável durante flores e frutos. Evite alternar terra muito seca com regas excessivas."
   }
 }

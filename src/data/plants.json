@@ -1,0 +1,74 @@
+[
+  {
+    "id": "manjericao",
+    "difficulty": "Moderada",
+    "difficultyNote": "Precisa de luz pela manhã e de atenção à umidade da terra.",
+    "name": "Manjericão",
+    "category": "Culinária",
+    "icon": "leaf",
+    "color": "#EAF6D9",
+    "sunlight": "Sol da manhã",
+    "water": "Quando a terra começar a secar",
+    "note": "Belisque as pontas para crescer cheio."
+  },
+  {
+    "id": "hortela",
+    "difficulty": "Fácil",
+    "difficultyNote": "Vai bem em meia-sombra e pode crescer em um vaso próprio.",
+    "name": "Hortelã",
+    "category": "Aromática",
+    "icon": "leaf",
+    "color": "#DDF3E4",
+    "sunlight": "Meia-sombra",
+    "water": "Mantenha a terra úmida",
+    "note": "Prefere um cantinho fresco e vaso próprio."
+  },
+  {
+    "id": "alecrim",
+    "difficulty": "Moderada",
+    "difficultyNote": "Precisa de sol e de um vaso que drene bem para evitar excesso de água.",
+    "name": "Alecrim",
+    "category": "Aromática",
+    "icon": "sprout",
+    "color": "#F2E6CE",
+    "sunlight": "Sol pleno",
+    "water": "Espere a terra secar",
+    "note": "Gosta de terra soltinha e pouca água."
+  },
+  {
+    "id": "erva-cidreira",
+    "difficulty": "Fácil",
+    "difficultyNote": "Aceita sol ou meia-sombra e pede atenção à umidade da terra.",
+    "name": "Erva-cidreira",
+    "category": "Medicinal",
+    "icon": "wheat",
+    "color": "#FBE6DB",
+    "sunlight": "Sol ou meia-sombra",
+    "water": "Mantenha a terra úmida",
+    "note": "Colha as folhas mais velhas para o chá."
+  },
+  {
+    "id": "calendula",
+    "difficulty": "Moderada",
+    "difficultyNote": "Precisa de sol direto e de observar a umidade e as flores.",
+    "name": "Calêndula",
+    "category": "Medicinal",
+    "icon": "flower2",
+    "color": "#FFF0CC",
+    "sunlight": "Sol pleno",
+    "water": "Quando a terra começar a secar",
+    "note": "Suas flores atraem polinizadores queridos."
+  },
+  {
+    "id": "pimenta-biquinho",
+    "difficulty": "Desafiadora",
+    "difficultyNote": "Precisa de sol direto, atenção à rega e acompanhamento até os frutos amadurecerem.",
+    "name": "Pimenta-biquinho",
+    "category": "Culinária",
+    "icon": "leaf",
+    "color": "#FBE4DF",
+    "sunlight": "Sol pleno",
+    "water": "Umidade estável na frutificação",
+    "note": "Um vaso bem iluminado já é um ótimo começo."
+  }
+]

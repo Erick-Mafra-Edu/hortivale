@@ -193,6 +193,7 @@ export default function App() {
       </ScrollView>
       <DetailModal
         detail={detail}
+        specialCare={plantTrail?.specialCare}
         onClose={closeDetail}
         onTrailLesson={(item) => {
           if (detail?.kind === 'trail') setDetail({ kind: 'lesson', item, fromTrail: { ...detail, justCompleted: false } });
