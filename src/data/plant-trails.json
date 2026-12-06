@@ -1,0 +1,230 @@
+{
+  "manjericao": {
+    "name": "Cultivando manjericão",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Coloque o vaso onde receba sol da manhã."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Toque a terra e regue na base se a superfície estiver seca."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Corte uma ponta acima de um par de folhas para estimular novos ramos."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Coloque o vaso onde receba sol da manhã. Toque a terra e regue na base se a superfície estiver seca."
+    }
+  },
+  "hortela": {
+    "name": "Cultivando hortelã",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Use um vaso próprio em um local com meia-sombra."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Confira a umidade da terra e regue se começar a secar."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Colha algumas pontas e deixe o restante da planta crescer."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Use um vaso próprio em um local com meia-sombra. Confira a umidade da terra e regue se começar a secar."
+    }
+  },
+  "alecrim": {
+    "name": "Cultivando alecrim",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Escolha um local ensolarado e um vaso que drene bem."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Confira se a terra secou antes de regar."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Corte poucos ramos por vez para usar no preparo de alimentos."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Escolha um local ensolarado e um vaso que drene bem. Confira se a terra secou antes de regar."
+    }
+  },
+  "erva-cidreira": {
+    "name": "Cultivando erva-cidreira",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Escolha sol suave ou meia-sombra e um vaso com drenagem."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Confira a umidade da terra e regue se estiver começando a secar."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Identifique a espécie antes de usar as folhas no preparo de alimentos."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Escolha sol suave ou meia-sombra e um vaso com drenagem. Confira a umidade da terra e regue se estiver começando a secar."
+    }
+  },
+  "calendula": {
+    "name": "Cultivando calêndula",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Deixe o vaso em local ensolarado e arejado."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Confira a umidade da terra e observe se surgiram flores novas."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Retire flores murchas e observe a formação de novos botões."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Deixe o vaso em local ensolarado e arejado. Confira a umidade da terra e observe se surgiram flores novas."
+    }
+  },
+  "pimenta-biquinho": {
+    "name": "Cultivando pimenta-biquinho",
+    "completed": 0,
+    "lessons": [
+      {
+        "name": "Escolha o lugar",
+        "category": "CULTIVO EM CASA",
+        "note": "Antes de plantar",
+        "icon": "sprout",
+        "paragraphs": [
+          "Deixe o vaso em um local ensolarado e protegido de ventos fortes."
+        ]
+      },
+      {
+        "name": "Cuide no dia a dia",
+        "category": "CULTIVO EM CASA",
+        "note": "Observe a planta e o substrato",
+        "icon": "droplet",
+        "paragraphs": [
+          "Toque a terra antes de regar e evite deixar água no pratinho."
+        ]
+      },
+      {
+        "name": "Acompanhe o crescimento",
+        "category": "CULTIVO EM CASA",
+        "note": "Hora de observar as mudanças",
+        "icon": "leaf",
+        "paragraphs": [
+          "Colha os frutos quando estiverem maduros e com a cor característica da variedade."
+        ]
+      }
+    ],
+    "reminder": {
+      "hour": 8,
+      "minute": 0,
+      "text": "Deixe o vaso em um local ensolarado e protegido de ventos fortes. Toque a terra antes de regar e evite deixar água no pratinho."
+    }
+  }
+}

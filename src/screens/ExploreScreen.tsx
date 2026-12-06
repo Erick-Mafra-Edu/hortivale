@@ -1,20 +1,21 @@
-import { Droplet, Search, Shell, SlidersHorizontal, Sun } from 'lucide-react-native';
+import { ChartNoAxesColumnIncreasing, Droplet, Search, Shell, SlidersHorizontal, Sun } from 'lucide-react-native';
 import { useMemo, useState } from 'react';
 import { Image, StyleSheet, Text, TextInput, View } from 'react-native';
 import { Body, Card, Heading, HorizontalList, IconTile, Label, Pill, ScreenTitle, SectionTitle } from '../components';
-import { filters, lessons, plants, recipes, type Lesson, type Plant, type Recipe } from '../data';
+import type { AppData, Lesson, Plant, Recipe } from '../data';
+import { contentIcons } from '../contentIcons';
 import { typography, themedColor } from '../theme';
 import { media } from '../media';
 import { useTheme } from '../ThemeContext';
 
-export function ExploreScreen({ onPlant, onRecipe, onLesson }: { onPlant: (plant: Plant) => void; onRecipe: (recipe: Recipe) => void; onLesson: (lesson: Lesson) => void }) {
+export function ExploreScreen({ data: { plants, filters, lessons, recipes }, onPlant, onRecipe, onLesson }: { data: AppData; onPlant: (plant: Plant) => void; onRecipe: (recipe: Recipe) => void; onLesson: (lesson: Lesson) => void }) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
   const [category, setCategory] = useState('Todas');
   const [query, setQuery] = useState('');
   const filteredPlants = useMemo(
     () => plants.filter((plant) => (category === 'Todas' || plant.category === category) && plant.name.toLocaleLowerCase('pt-BR').includes(query.toLocaleLowerCase('pt-BR'))),
-    [category, query],
+    [plants, category, query],
   );
 
   return (
@@ -40,24 +41,31 @@ export function ExploreScreen({ onPlant, onRecipe, onLesson }: { onPlant: (plant
       </HorizontalList>
 
       <View style={styles.plantGrid}>
-        {filteredPlants.map((plant) => (
-          <Card key={plant.id} style={styles.plantCard} onPress={() => onPlant(plant)} accessibilityLabel={`Abrir ${plant.name}`}>
-            <View style={[styles.plantArt, { backgroundColor: themedColor(plant.color, dark) }]}>
-              {media.plants[plant.id] ? <Image source={media.plants[plant.id]} style={{ width: '100%', height: '100%', borderRadius: 15 }} /> : <plant.icon size={40} color={colors.leaf} />}
-              <View style={styles.categoryBadge}><Text style={styles.categoryText}>{plant.category}</Text></View>
-            </View>
-            <Heading style={styles.plantName}>{plant.name}</Heading>
-            <View style={styles.careRow}>
-              <Sun size={13} color={colors.leaf} />
-              <Text style={styles.careText}>{plant.sunlight}</Text>
-            </View>
-            <View style={styles.careRow}>
-              <Droplet size={13} color={colors.leaf} />
-              <Text style={styles.careText}>{plant.water}</Text>
-            </View>
-            <Body style={styles.plantNote}>{plant.note}</Body>
-          </Card>
-        ))}
+        {filteredPlants.map((plant) => {
+          const Icon = contentIcons[plant.icon];
+          return (
+            <Card key={plant.id} style={styles.plantCard} onPress={() => onPlant(plant)} accessibilityLabel={`Abrir ${plant.name}, dificuldade ${plant.difficulty}`}>
+              <View style={[styles.plantArt, { backgroundColor: themedColor(plant.color, dark) }]}>
+                {media.plants[plant.id] ? <Image source={media.plants[plant.id]} style={{ width: '100%', height: '100%', borderRadius: 15 }} /> : <Icon size={40} color={colors.leaf} />}
+                <View style={styles.categoryBadge}><Text style={styles.categoryText}>{plant.category}</Text></View>
+              </View>
+              <Heading style={styles.plantName}>{plant.name}</Heading>
+              <View style={styles.careRow}>
+                <Sun size={13} color={colors.leaf} />
+                <Text style={styles.careText}>{plant.sunlight}</Text>
+              </View>
+              <View style={styles.careRow}>
+                <Droplet size={13} color={colors.leaf} />
+                <Text style={styles.careText}>{plant.water}</Text>
+              </View>
+              <View style={styles.careRow}>
+                <ChartNoAxesColumnIncreasing size={13} color={colors.leaf} />
+                <Text style={styles.careText}>{plant.difficulty}</Text>
+              </View>
+              <Body style={styles.plantNote}>{plant.note}</Body>
+            </Card>
+          );
+        })}
         {filteredPlants.length === 0 ? (
           <Card style={styles.emptyCard}>
             <Search size={22} color={colors.leaf} />
@@ -68,17 +76,20 @@ export function ExploreScreen({ onPlant, onRecipe, onLesson }: { onPlant: (plant
       </View>
 
       <SectionTitle title="Receitas de quintal" />
-      {recipes.map((recipe) => (
-        <Card key={recipe.id} style={styles.recipe} onPress={() => onRecipe(recipe)} accessibilityLabel={`Abrir receita: ${recipe.name}`}>
-          {media.recipes[recipe.id] ? <Image source={media.recipes[recipe.id]} style={{ width: 54, height: 54, borderRadius: 16 }} /> : <IconTile color={themedColor(recipe.color, dark)} size={54}><recipe.icon size={22} color={colors.leaf} /></IconTile>}
-          <View style={styles.recipeCopy}>
-            <Label style={styles.recipeTag}>{recipe.category}</Label>
-            <Heading style={styles.recipeTitle}>{recipe.name}</Heading>
-            <Body>{recipe.note}</Body>
-          </View>
-          <Text style={styles.recipeArrow}>›</Text>
-        </Card>
-      ))}
+      {recipes.map((recipe) => {
+        const Icon = contentIcons[recipe.icon];
+        return (
+          <Card key={recipe.id} style={styles.recipe} onPress={() => onRecipe(recipe)} accessibilityLabel={`Abrir receita: ${recipe.name}`}>
+            {media.recipes[recipe.id] ? <Image source={media.recipes[recipe.id]} style={{ width: 54, height: 54, borderRadius: 16 }} /> : <IconTile color={themedColor(recipe.color, dark)} size={54}><Icon size={22} color={colors.leaf} /></IconTile>}
+            <View style={styles.recipeCopy}>
+              <Label style={styles.recipeTag}>{recipe.category}</Label>
+              <Heading style={styles.recipeTitle}>{recipe.name}</Heading>
+              <Body>{recipe.note}</Body>
+            </View>
+            <Text style={styles.recipeArrow}>›</Text>
+          </Card>
+        );
+      })}
 
       <View style={styles.localStory}>
         <View style={styles.storyHeader}>
@@ -92,20 +103,23 @@ export function ExploreScreen({ onPlant, onRecipe, onLesson }: { onPlant: (plant
       </View>
 
       <SectionTitle title="Trilhas para florescer" />
-      {lessons.map((lesson, index) => (
-        <Card style={styles.lesson} key={lesson.name} onPress={() => onLesson(lesson)} accessibilityLabel={`Abrir aula: ${lesson.name}`}>
-          <View style={styles.lessonRow}>
-            <View style={[styles.lessonNumber, { backgroundColor: index === 0 ? themedColor('#EAF6D9', dark) : index === 1 ? themedColor('#FFF0CC', dark) : themedColor('#E1F4F4', dark) }]}>
-              <lesson.icon size={22} color={colors.leaf} />
+      {lessons.map((lesson, index) => {
+        const Icon = contentIcons[lesson.icon];
+        return (
+          <Card style={styles.lesson} key={lesson.name} onPress={() => onLesson(lesson)} accessibilityLabel={`Abrir aula: ${lesson.name}`}>
+            <View style={styles.lessonRow}>
+              <View style={[styles.lessonNumber, { backgroundColor: index === 0 ? themedColor('#EAF6D9', dark) : index === 1 ? themedColor('#FFF0CC', dark) : themedColor('#E1F4F4', dark) }]}>
+                <Icon size={22} color={colors.leaf} />
+              </View>
+              <View style={styles.lessonCopy}>
+                <Heading style={styles.lessonTitle}>{lesson.name}</Heading>
+                <Body>{lesson.note} · {lesson.category}</Body>
+              </View>
+              <Text style={styles.lessonArrow}>›</Text>
             </View>
-            <View style={styles.lessonCopy}>
-              <Heading style={styles.lessonTitle}>{lesson.name}</Heading>
-              <Body>{lesson.note} · {lesson.category}</Body>
-            </View>
-            <Text style={styles.lessonArrow}>›</Text>
-          </View>
-        </Card>
-      ))}
+          </Card>
+        );
+      })}
     </View>
   );
 }

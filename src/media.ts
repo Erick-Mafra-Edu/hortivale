@@ -14,5 +14,5 @@ export const media: {
     'pimenta-biquinho': undefined,
   },
   recipes: { 'cha-erva-cidreira': undefined, 'pesto-talos-verdes': undefined },
-  mascot: undefined,
+  mascot: require('../assets/mascot/poti.png'),
 };

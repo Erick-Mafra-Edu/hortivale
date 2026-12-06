@@ -4,7 +4,7 @@ import { Body, Card, Heading, IconTile, Label, Mascot, ProgressBar, ScreenTitle,
 import { typography, themedColor } from '../theme';
 import { useTheme } from '../ThemeContext';
 
-export function ProfileScreen() {
+export function ProfileScreen({ plantCount }: { plantCount: number }) {
   const { colors, dark } = useTheme();
   const styles = makeStyles(colors, dark);
   return (
@@ -40,7 +40,7 @@ export function ProfileScreen() {
         </Card>
         <Card style={styles.achievementStat}>
           <Leaf size={22} color={colors.leaf} />
-          <Heading style={styles.statValue}>4</Heading>
+          <Heading style={styles.statValue}>{plantCount}</Heading>
           <Body style={styles.statLabel}>plantas cuidadas</Body>
         </Card>
       </View>
